@@ -6,12 +6,21 @@ Required:
     - name
 Optional:
     - tenant_id
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
 EOT
 
   type = map(object({
     log_analytics_workspace_id = string
     name                       = string
     tenant_id                  = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
